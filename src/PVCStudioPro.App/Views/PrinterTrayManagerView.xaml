@@ -65,11 +65,11 @@
                                         <TextBlock Grid.Row="0" Text="{Binding ProfileName}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
                                         <TextBlock Grid.Row="1" Text="{Binding AttachmentType, StringFormat='Attachment: {0}'}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
                                         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
-                                            <Border Background="#EBF3FC" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
-                                                <TextBlock Text="{Binding TrayType}" Foreground="#0067B8" FontSize="10" FontWeight="Bold"/>
+                                            <Border Background="{DynamicResource StatusInfoBgBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
+                                                <TextBlock Text="{Binding TrayType}" Foreground="{DynamicResource StatusInfoFgBrush}" FontSize="10" FontWeight="Bold"/>
                                             </Border>
-                                            <Border Background="#F1F5F9" CornerRadius="4" Padding="6,2">
-                                                <TextBlock Text="{Binding CardsPerTray, StringFormat='{}{0} Cards'}" Foreground="#475569" FontSize="10" FontWeight="SemiBold"/>
+                                            <Border Background="{DynamicResource StatusPillBackgroundBrush}" CornerRadius="4" Padding="6,2">
+                                                <TextBlock Text="{Binding CardsPerTray, StringFormat='{}{0} Cards'}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" FontWeight="SemiBold"/>
                                             </Border>
                                         </StackPanel>
                                     </Grid>
@@ -80,7 +80,7 @@
 
                     <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
                         <ui:Button Command="{Binding DuplicateProfileCommand}" Content="{DynamicResource BtnDuplicateProfile}" Style="{StaticResource SecondaryActionButtonStyle}" Margin="0,0,8,0"/>
-                        <ui:Button Command="{Binding DeleteProfileCommand}" Content="{DynamicResource BtnDeleteProfile}" Height="38" Padding="12,0" Background="#FEE2E2" Foreground="#DC2626" BorderThickness="0" CornerRadius="4"/>
+                        <ui:Button Command="{Binding DeleteProfileCommand}" Content="{DynamicResource BtnDeleteProfile}" Height="38" Padding="12,0" Background="{DynamicResource StatusErrorBgBrush}" Foreground="{DynamicResource StatusErrorFgBrush}" BorderBrush="{DynamicResource AccentDangerBrush}" BorderThickness="1" CornerRadius="4"/>
                     </StackPanel>
                 </Grid>
             </Border>

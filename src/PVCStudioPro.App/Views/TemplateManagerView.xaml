@@ -57,11 +57,11 @@
                                         </Grid.RowDefinitions>
                                         <TextBlock Grid.Row="0" Text="{Binding DisplayName}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
                                         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,4,0,0">
-                                            <Border Background="#EBF3FC" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
-                                                <TextBlock Text="{Binding Category}" Foreground="#0067B8" FontSize="10" FontWeight="Bold"/>
+                                            <Border Background="{DynamicResource StatusInfoBgBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
+                                                <TextBlock Text="{Binding Category}" Foreground="{DynamicResource StatusInfoFgBrush}" FontSize="10" FontWeight="Bold"/>
                                             </Border>
-                                            <Border Background="#F1F5F9" CornerRadius="4" Padding="6,2">
-                                                <TextBlock Text="{Binding TemplateId}" Foreground="#475569" FontSize="10"/>
+                                            <Border Background="{DynamicResource StatusPillBackgroundBrush}" CornerRadius="4" Padding="6,2">
+                                                <TextBlock Text="{Binding TemplateId}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/>
                                             </Border>
                                         </StackPanel>
                                     </Grid>

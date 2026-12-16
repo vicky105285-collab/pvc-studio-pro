@@ -162,13 +162,13 @@
                         <!-- Transactions DataGrid -->
                         <DataGrid ItemsSource="{Binding FilteredTransactions}" SelectedItem="{Binding SelectedTransaction}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="Transparent" BorderThickness="0" RowHeight="38" ScrollViewer.HorizontalScrollBarVisibility="Auto">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Invoice #" Binding="{Binding InvoiceNumber}" Width="120" FontWeight="SemiBold"/>
-                                <DataGridTextColumn Header="Time (IST)" Binding="{Binding CreatedAtIst, StringFormat='yyyy-MM-dd HH:mm'}" Width="125"/>
-                                <DataGridTextColumn Header="Document" Binding="{Binding DocumentType}" Width="110"/>
-                                <DataGridTextColumn Header="Total" Binding="{Binding NetTotalRupees, StringFormat='₹ {0:N2}'}" Width="75"/>
-                                <DataGridTextColumn Header="Paid" Binding="{Binding PaidRupees, StringFormat='₹ {0:N2}'}" Width="75"/>
-                                <DataGridTextColumn Header="Balance" Binding="{Binding BalanceRupees, StringFormat='₹ {0:N2}'}" Width="75"/>
-                                <DataGridTemplateColumn Header="Status" Width="75">
+                                <DataGridTextColumn Header="Invoice #" Binding="{Binding InvoiceNumber}" Width="Auto" MinWidth="110" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Time (IST)" Binding="{Binding CreatedAtIst, StringFormat='yyyy-MM-dd HH:mm'}" Width="Auto" MinWidth="120"/>
+                                <DataGridTextColumn Header="Document" Binding="{Binding DocumentType}" Width="Auto" MinWidth="100"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding NetTotalRupees, StringFormat='₹ {0:N2}'}" Width="Auto" MinWidth="85"/>
+                                <DataGridTextColumn Header="Paid" Binding="{Binding PaidRupees, StringFormat='₹ {0:N2}'}" Width="Auto" MinWidth="85"/>
+                                <DataGridTextColumn Header="Balance" Binding="{Binding BalanceRupees, StringFormat='₹ {0:N2}'}" Width="Auto" MinWidth="85"/>
+                                <DataGridTemplateColumn Header="Status" Width="Auto" MinWidth="80">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border CornerRadius="{StaticResource RadiusSmall}" Padding="6,2" HorizontalAlignment="Center">
@@ -288,7 +288,7 @@
                 <StackPanel>
                     <TextBlock Text="Record Customer Payment" FontWeight="Bold" FontSize="15" Margin="0,0,0,12"/>
                     <TextBlock Text="Amount (₹):" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBox Text="{Binding PaymentInputAmount, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" MinHeight="36" VerticalContentAlignment="Center" Margin="0,0,0,12"/>
+                    <ui:NumberBox Value="{Binding PaymentInputAmount, Mode=TwoWay}" Minimum="0" Maximum="100000" SmallChange="10" SpinButtonPlacementMode="Compact" MinHeight="36" Margin="0,0,0,12"/>
 
                     <TextBlock Text="Payment Mode:" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <ComboBox SelectedValue="{Binding PaymentInputMethod}" SelectedValuePath="Content" MinHeight="36" Margin="0,0,0,12">
@@ -318,7 +318,7 @@
                 <StackPanel>
                     <TextBlock Text="Issue Customer Refund" FontWeight="Bold" FontSize="15" Margin="0,0,0,12"/>
                     <TextBlock Text="Refund Amount (₹):" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBox Text="{Binding RefundInputAmount, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" MinHeight="36" VerticalContentAlignment="Center" Margin="0,0,0,12"/>
+                    <ui:NumberBox Value="{Binding RefundInputAmount, Mode=TwoWay}" Minimum="0" Maximum="100000" SmallChange="10" SpinButtonPlacementMode="Compact" MinHeight="36" Margin="0,0,0,12"/>
 
                     <TextBlock Text="Mandatory Audit Reason:" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <TextBox Text="{Binding RefundInputReason, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,16"/>
@@ -365,7 +365,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" VerticalAlignment="Center"/>
-                <ProgressBar Grid.Column="1" IsIndeterminate="True" Width="100" Height="6" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
+                <ui:ProgressRing Grid.Column="1" IsIndeterminate="True" Width="20" Height="20" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>

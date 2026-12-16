@@ -26,7 +26,7 @@
                 </StackPanel>
                 <Border Grid.Column="1" Background="{DynamicResource NeutralSurfaceBrush}" CornerRadius="6" Padding="12,6" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Symbol="ShieldCheckmark24" Foreground="{DynamicResource BrandSuccessBrush}" Margin="0,0,6,0"/>
+                        <ui:SymbolIcon Symbol="ShieldCheckmark24" Foreground="{DynamicResource AccentSuccessBrush}" Margin="0,0,6,0"/>
                         <TextBlock Text="Precision: ±0.05 mm" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -49,17 +49,17 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="PHYSICAL REGISTRATION STAGE (CR80 TRAY HOLDER)" FontWeight="Bold" Foreground="{DynamicResource BrandPrimaryBrush}" Margin="0,0,0,12"/>
+                    <TextBlock Grid.Row="0" Text="PHYSICAL REGISTRATION STAGE (CR80 TRAY HOLDER)" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,12"/>
 
                     <!-- Visual Card Shift Simulator -->
-                    <Border Grid.Row="1" Background="{DynamicResource CanvasBackgroundBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <Border Grid.Row="1" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                         <Grid>
                             <!-- Tray Pocket Outline (Simulated CR80: 85.60 x 53.98 mm) -->
-                            <Rectangle Width="260" Height="164" RadiusX="8" RadiusY="8" Stroke="#94A3B8" StrokeThickness="2" StrokeDashArray="4 2" Fill="#F1F5F9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            <TextBlock Text="Physical Tray Pocket" Foreground="#94A3B8" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,38"/>
+                            <Rectangle Width="260" Height="164" RadiusX="8" RadiusY="8" Stroke="{DynamicResource BorderStrongBrush}" StrokeThickness="2" StrokeDashArray="4 2" Fill="{DynamicResource CardSubtleBackgroundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Text="Physical Tray Pocket" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,38"/>
 
                             <!-- Shifted Printed Card Contour (Reacts to Offset) -->
-                            <Rectangle Width="260" Height="164" RadiusX="8" RadiusY="8" Stroke="#0067B8" StrokeThickness="2" Fill="#FFFFFF" Opacity="0.85" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Rectangle Width="260" Height="164" RadiusX="8" RadiusY="8" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="2" Fill="{DynamicResource NeutralSurfaceBrush}" Opacity="0.85" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Rectangle.RenderTransform>
                                     <!-- Scale mm to screen pixels: 1mm ~ 3px -->
                                     <TranslateTransform X="{Binding OffsetX}" Y="{Binding OffsetY}"/>
@@ -67,11 +67,11 @@
                             </Rectangle>
 
                             <!-- Center Crosshair -->
-                            <Line X1="0" Y1="124" X2="500" Y2="124" Stroke="#EF4444" StrokeThickness="1" StrokeDashArray="3 3"/>
-                            <Line X1="260" Y1="0" X2="260" Y2="250" Stroke="#EF4444" StrokeThickness="1" StrokeDashArray="3 3"/>
+                            <Line X1="0" Y1="124" X2="500" Y2="124" Stroke="{DynamicResource AccentDangerBrush}" StrokeThickness="1" StrokeDashArray="3 3"/>
+                            <Line X1="260" Y1="0" X2="260" Y2="250" Stroke="{DynamicResource AccentDangerBrush}" StrokeThickness="1" StrokeDashArray="3 3"/>
 
-                            <Border Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                <TextBlock Text="Red: Printable Beam Center | Blue: Offset Registration" Foreground="#991B1B" FontSize="10"/>
+                            <Border Background="{DynamicResource StatusErrorBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <TextBlock Text="Red: Printable Beam Center | Blue: Offset Registration" Foreground="{DynamicResource StatusErrorFgBrush}" FontSize="10"/>
                             </Border>
                         </Grid>
                     </Border>
@@ -127,7 +127,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{DynamicResource LblOffsetX}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding OffsetX, StringFormat='{}{0:F2} mm'}" FontWeight="Bold" Foreground="{DynamicResource BrandPrimaryBrush}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding OffsetX, StringFormat='{}{0:F2} mm'}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
                                 </Grid>
 
                                 <Slider Minimum="-10.0" Maximum="10.0" Value="{Binding OffsetX}" TickFrequency="0.1" IsSnapToTickEnabled="True" Margin="0,8,0,8"/>
@@ -137,7 +137,7 @@
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="LEFT" Content="-0.10" Height="28" Margin="0,0,2,0"/>
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="RIGHT" Content="+0.10" Height="28" Margin="2,0,2,0"/>
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="RESET" Content="Zero" Height="28" Margin="2,0,2,0"/>
-                                    <TextBox Text="{Binding OffsetX, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" Height="28" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="2,0,0,0"/>
+                                    <ui:NumberBox Value="{Binding OffsetX, Mode=TwoWay}" Minimum="-10.0" Maximum="10.0" SmallChange="0.1" LargeChange="0.5" SpinButtonPlacementMode="Compact" Height="28" Margin="2,0,0,0"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -151,7 +151,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{DynamicResource LblOffsetY}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding OffsetY, StringFormat='{}{0:F2} mm'}" FontWeight="Bold" Foreground="{DynamicResource BrandPrimaryBrush}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding OffsetY, StringFormat='{}{0:F2} mm'}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
                                 </Grid>
 
                                 <Slider Minimum="-10.0" Maximum="10.0" Value="{Binding OffsetY}" TickFrequency="0.1" IsSnapToTickEnabled="True" Margin="0,8,0,8"/>
@@ -161,7 +161,7 @@
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="UP" Content="-0.10" Height="28" Margin="0,0,2,0"/>
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="DOWN" Content="+0.10" Height="28" Margin="2,0,2,0"/>
                                     <ui:Button Command="{Binding NudgeOffsetCommand}" CommandParameter="RESET" Content="Zero" Height="28" Margin="2,0,2,0"/>
-                                    <TextBox Text="{Binding OffsetY, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" Height="28" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="2,0,0,0"/>
+                                    <ui:NumberBox Value="{Binding OffsetY, Mode=TwoWay}" Minimum="-10.0" Maximum="10.0" SmallChange="0.1" LargeChange="0.5" SpinButtonPlacementMode="Compact" Height="28" Margin="2,0,0,0"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -199,7 +199,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" VerticalAlignment="Center"/>
-                <ProgressBar Grid.Column="1" IsIndeterminate="True" Width="100" Height="6" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
+                <ui:ProgressRing Grid.Column="1" IsIndeterminate="True" Width="20" Height="20" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>

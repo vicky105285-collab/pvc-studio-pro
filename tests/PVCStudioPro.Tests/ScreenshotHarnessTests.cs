@@ -107,6 +107,7 @@ namespace PVCStudioPro.Tests
                         app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/PVCStudioPro.App;component/Resources/Theme/M3Tokens.xaml", UriKind.RelativeOrAbsolute) });
                         app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/PVCStudioPro.App;component/I18n/Strings.en.xaml", UriKind.RelativeOrAbsolute) });
                         app.Resources.Add("BooleanToVisibilityConverter", new System.Windows.Controls.BooleanToVisibilityConverter());
+                        app.Resources.Add("InverseBooleanToVisibilityConverter", new PVCStudioPro.App.Converters.InverseBooleanToVisibilityConverter());
                         app.Resources.Add("FeatureVisibilityConverter", new PVCStudioPro.App.Converters.FeatureVisibilityConverter());
                         _appInitialized = true;
                     }

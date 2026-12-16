@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
 
         <!-- ROW 0: Workspace Header -->
-        <Border Grid.Row="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -42,7 +42,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- LEFT: Virtual Media Tray Simulation Canvas -->
-            <Border Grid.Column="0" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Border Grid.Column="0" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -52,18 +52,18 @@
 
                     <Grid Grid.Row="0" Margin="0,0,0,10">
                         <TextBlock Text="VIRTUAL PRINT TRAY SIMULATOR" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        <TextBlock Text="{Binding CanvasDimensionText}" FontSize="11" Foreground="{DynamicResource PrimaryAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        <TextBlock Text="{Binding CanvasDimensionText}" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
                     </Grid>
 
                     <!-- Tray Preview Render -->
-                    <Border Grid.Row="1" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                    <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                             <Image Source="{Binding VirtualTrayPreview}" Stretch="Uniform" Margin="12"/>
                         </ScrollViewer>
                     </Border>
 
                     <!-- Calibration Indicator & Nudge Shortcuts -->
-                    <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,10,0,0">
+                    <Border Grid.Row="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,10,0,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -95,18 +95,18 @@
             <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent"/>
 
             <!-- RIGHT: Production Hardware & Approval Panel -->
-            <Border Grid.Column="2" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+            <Border Grid.Column="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock Text="Hardware &amp; Output Media Configuration" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
                         <!-- Target Media Profile -->
                         <TextBlock Text="Target Print Media &amp; Tray Profile" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                        <ComboBox ItemsSource="{Binding MediaOptions}" SelectedItem="{Binding SelectedMediaString}" Height="34" Margin="0,0,0,12"/>
+                        <ComboBox ItemsSource="{Binding MediaOptions}" SelectedItem="{Binding SelectedMediaString}" MinWidth="180" Height="34" Margin="0,0,0,12"/>
 
                         <!-- Printer Selection -->
                         <TextBlock Text="Select Physical Printer" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                        <ComboBox ItemsSource="{Binding PrinterList}" SelectedItem="{Binding SelectedPrinter}" Height="34" Margin="0,0,0,12"/>
+                        <ComboBox ItemsSource="{Binding PrinterList}" SelectedItem="{Binding SelectedPrinter}" MinWidth="180" Height="34" Margin="0,0,0,12"/>
 
                         <!-- Offsets Manual Inputs -->
                         <Grid Margin="0,0,0,12">
@@ -118,12 +118,12 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="X Offset (Horizontal mm)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding OffsetXMm, UpdateSourceTrigger=PropertyChanged}" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+                                <ui:NumberBox Value="{Binding OffsetXMm, Mode=TwoWay}" Minimum="-20.0" Maximum="20.0" SmallChange="0.1" LargeChange="0.5" SpinButtonPlacementMode="Compact" Height="32"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Y Offset (Vertical mm)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding OffsetYMm, UpdateSourceTrigger=PropertyChanged}" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+                                <ui:NumberBox Value="{Binding OffsetYMm, Mode=TwoWay}" Minimum="-20.0" Maximum="20.0" SmallChange="0.1" LargeChange="0.5" SpinButtonPlacementMode="Compact" Height="32"/>
                             </StackPanel>
                         </Grid>
 
@@ -137,7 +137,7 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Print Copies" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding Copies, UpdateSourceTrigger=PropertyChanged}" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+                                <ui:NumberBox Value="{Binding Copies, Mode=TwoWay}" Minimum="1" Maximum="100" SmallChange="1" SpinButtonPlacementMode="Compact" Height="32"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
@@ -158,17 +158,17 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Card Fee Charged (₹)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding CardFee, UpdateSourceTrigger=PropertyChanged}" Height="32" VerticalContentAlignment="Center" Padding="6,0" FontWeight="Bold"/>
+                                <ui:NumberBox Value="{Binding CardFee, Mode=TwoWay}" Minimum="0" Maximum="5000" SmallChange="5" SpinButtonPlacementMode="Compact" Height="32" FontWeight="Bold"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Payment Mode" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <ComboBox ItemsSource="{Binding PaymentModes}" SelectedItem="{Binding SelectedPaymentMode}" Height="32"/>
+                                <ComboBox ItemsSource="{Binding PaymentModes}" SelectedItem="{Binding SelectedPaymentMode}" MinWidth="100" Height="32"/>
                             </StackPanel>
                         </Grid>
 
                         <!-- Pre-Flight Verification Checklist -->
-                        <Border Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
                             <StackPanel>
                                 <TextBlock Text="Pre-Print Quality &amp; Compliance Checklist" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
                                 <CheckBox IsChecked="{Binding IsApprovedByOperator}" Content="Card dimensions verified to ISO/IEC 7810 CR80 standard" FontSize="11" Margin="0,0,0,4"/>
@@ -186,7 +186,7 @@
                         </ui:Button>
 
                         <!-- Success Alert Banner -->
-                        <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8" Visibility="{Binding PrintSuccessful, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8" Visibility="{Binding PrintSuccessful, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="✓" FontWeight="Bold" Foreground="{DynamicResource StatusSuccessFgBrush}" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Job spooled successfully. Transaction recorded in local ledger." FontWeight="SemiBold" Foreground="{DynamicResource StatusSuccessFgBrush}" VerticalAlignment="Center" FontSize="11"/>
@@ -198,7 +198,7 @@
         </Grid>
 
         <!-- ROW 2: Status Bar -->
-        <Border Grid.Row="2" Background="{DynamicResource NeutralSurfaceBrush}" CornerRadius="4" Padding="10,6" Margin="0,10,0,0">
+        <Border Grid.Row="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,10,0,0">
             <TextBlock Text="{Binding StatusMessage}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
         </Border>
     </Grid>

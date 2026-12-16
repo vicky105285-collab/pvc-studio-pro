@@ -262,13 +262,13 @@
 
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Text="Standard PVC Card Price (₹):" Style="{StaticResource FormLabelStyle}"/>
-                                    <TextBox Text="{Binding Profile.DefaultCardPrice, UpdateSourceTrigger=PropertyChanged, StringFormat='F2'}" Height="38" VerticalContentAlignment="Center" FontSize="13"/>
+                                    <ui:NumberBox Value="{Binding Profile.DefaultCardPrice, Mode=TwoWay}" Minimum="0" Maximum="5000" SmallChange="5" SpinButtonPlacementMode="Compact" Height="38" FontSize="13"/>
                                     <TextBlock Text="Standard price charged per PVC card (e.g. ₹ 70.00)" Style="{StaticResource FormHelpStyle}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="Standard Photo Sheet Price (₹):" Style="{StaticResource FormLabelStyle}"/>
-                                    <TextBox Text="{Binding Profile.DefaultPhotoSheetPrice, UpdateSourceTrigger=PropertyChanged, StringFormat='F2'}" Height="38" VerticalContentAlignment="Center" FontSize="13"/>
+                                    <ui:NumberBox Value="{Binding Profile.DefaultPhotoSheetPrice, Mode=TwoWay}" Minimum="0" Maximum="5000" SmallChange="5" SpinButtonPlacementMode="Compact" Height="38" FontSize="13"/>
                                     <TextBlock Text="Standard price charged per 8-up photo sheet (e.g. ₹ 50.00)" Style="{StaticResource FormHelpStyle}"/>
                                 </StackPanel>
                             </Grid>
@@ -282,11 +282,11 @@
                         <StackPanel>
                             <TextBlock Text="DATA PRIVACY &amp; LOCAL ENCRYPTION OVERVIEW" Style="{StaticResource SectionHeaderStyle}"/>
 
-                            <Border Background="#E8F5E9" BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
+                            <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
                                 <StackPanel>
-                                    <TextBlock Text="✓ ZERO-CITIZEN-PII ARCHITECTURE ENFORCED" FontWeight="Bold" Foreground="#2E7D32" FontSize="13"/>
+                                    <TextBlock Text="✓ ZERO-CITIZEN-PII ARCHITECTURE ENFORCED" FontWeight="Bold" Foreground="{DynamicResource StatusSuccessFgBrush}" FontSize="13"/>
                                     <TextBlock Text="PVC Studio Pro strictly excludes citizen identity data (Aadhaar numbers, applicant names, biometric photos, address strings) from permanent storage. Only operational invoice totals, document categories, and timestamps are recorded in the business ledger." 
-                                               Foreground="#1B5E20" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="18"/>
+                                               Foreground="{DynamicResource StatusSuccessFgBrush}" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="18"/>
                                 </StackPanel>
                             </Border>
 

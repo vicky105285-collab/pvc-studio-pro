@@ -136,7 +136,7 @@
                     <ScrollViewer Grid.Row="1" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="{DynamicResource PreviewCanvasBgBrush}" Padding="30">
                         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                             <!-- Paper Shadow & Page Container -->
-                            <Border Width="{Binding CanvasDisplayWidth}" Height="{Binding CanvasDisplayHeight}" Background="White" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="2">
+                            <Border Width="{Binding CanvasDisplayWidth}" Height="{Binding CanvasDisplayHeight}" Background="White" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" CornerRadius="2">
                                 <Border.Effect>
                                     <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.25"/>
                                 </Border.Effect>
@@ -248,7 +248,7 @@
                         </UniformGrid>
                         <UniformGrid Columns="2" Margin="0,0,0,14">
                             <ui:Button Command="{Binding DuplicateSelectedItemCommand}" Content="Duplicate" Height="32" Margin="2" Style="{StaticResource SecondaryActionButtonStyle}"/>
-                            <ui:Button Command="{Binding DeleteSelectedItemCommand}" Content="Delete Item" Height="32" Margin="2" Background="#FEE2E2" Foreground="#DC2626" BorderThickness="0"/>
+                            <ui:Button Command="{Binding DeleteSelectedItemCommand}" Content="Delete Item" Height="32" Margin="2" Background="{DynamicResource StatusErrorBgBrush}" Foreground="{DynamicResource StatusErrorFgBrush}" BorderBrush="{DynamicResource AccentDangerBrush}" BorderThickness="1"/>
                         </UniformGrid>
 
                         <Separator Margin="0,0,0,14"/>

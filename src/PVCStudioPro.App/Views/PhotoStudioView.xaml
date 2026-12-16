@@ -40,10 +40,30 @@
                 <!-- Studio Backdrop Color Selector -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0">
                     <TextBlock Text="Backdrop:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0"/>
-                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="WHITE" Content="Pure White" Height="32" Padding="10,0" Margin="0,0,4,0" Background="#FFFFFF" BorderBrush="#D1D5DB" BorderThickness="1" Foreground="#111827"/>
-                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="BLUE" Content="Studio Blue" Height="32" Padding="10,0" Margin="0,0,4,0" Background="#4A90E2" Foreground="White"/>
-                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="GREY" Content="Neutral Grey" Height="32" Padding="10,0" Margin="0,0,4,0" Background="#E5E7EB" Foreground="#1F2937"/>
-                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="CREAM" Content="Warm Cream" Height="32" Padding="10,0" Background="#FEFCE8" Foreground="#854D0E" BorderBrush="#FEF08A" BorderThickness="1"/>
+                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="WHITE" Height="32" Padding="8,0" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="12" Height="12" CornerRadius="6" Background="#FFFFFF" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" Margin="0,0,6,0"/>
+                            <TextBlock Text="Pure White" FontSize="11" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ui:Button>
+                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="BLUE" Height="32" Padding="8,0" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="12" Height="12" CornerRadius="6" Background="#4A90E2" Margin="0,0,6,0"/>
+                            <TextBlock Text="Studio Blue" FontSize="11" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ui:Button>
+                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="GREY" Height="32" Padding="8,0" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="12" Height="12" CornerRadius="6" Background="#9CA3AF" Margin="0,0,6,0"/>
+                            <TextBlock Text="Neutral Grey" FontSize="11" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ui:Button>
+                    <ui:Button Command="{Binding ChangeBackgroundCommand}" CommandParameter="CREAM" Height="32" Padding="8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="12" Height="12" CornerRadius="6" Background="#FEF08A" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" Margin="0,0,6,0"/>
+                            <TextBlock Text="Warm Cream" FontSize="11" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ui:Button>
                 </StackPanel>
 
                 <!-- Sheet Layout Switcher -->
@@ -79,34 +99,34 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="35 x 45 mm PASSPORT FRAME" FontWeight="Bold" Foreground="{DynamicResource BrandPrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="0" Text="35 x 45 mm PASSPORT FRAME" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" VerticalAlignment="Center"/>
                         <CheckBox Grid.Column="1" IsChecked="{Binding ShowBiometricGuide}" Command="{Binding ToggleBiometricGuideCommand}" Content="ICAO Guide" VerticalAlignment="Center" FontSize="11"/>
                     </Grid>
 
                     <!-- Preview Frame with Biometric Overlay -->
-                    <Border Grid.Row="1" Background="{DynamicResource CanvasBackgroundBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}" BorderThickness="1" CornerRadius="6" HorizontalAlignment="Center" VerticalAlignment="Center" Width="260" Height="334" ClipToBounds="True">
+                    <Border Grid.Row="1" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" HorizontalAlignment="Center" VerticalAlignment="Center" Width="260" Height="334" ClipToBounds="True">
                         <Grid>
                             <Image Source="{Binding SinglePhotoPreview}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
 
                             <!-- ICAO Biometric Guide Overlay -->
                             <Canvas Visibility="{Binding ShowBiometricGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <!-- Top Head Clearance Limit (Crown margin ~ 3-5mm) -->
-                                <Line X1="10" Y1="40" X2="250" Y2="40" Stroke="#EF4444" StrokeThickness="1" StrokeDashArray="3 3"/>
-                                <TextBlock Text="Crown Limit" Foreground="#EF4444" FontSize="9" Canvas.Left="12" Canvas.Top="26"/>
+                                <Line X1="10" Y1="40" X2="250" Y2="40" Stroke="{DynamicResource AccentDangerBrush}" StrokeThickness="1" StrokeDashArray="3 3"/>
+                                <TextBlock Text="Crown Limit" Foreground="{DynamicResource AccentDangerBrush}" FontSize="9" Canvas.Left="12" Canvas.Top="26"/>
 
                                 <!-- Eye Level Centerline (~ 28-31mm from bottom) -->
-                                <Line X1="10" Y1="130" X2="250" Y2="130" Stroke="#3B82F6" StrokeThickness="1" StrokeDashArray="3 3"/>
-                                <TextBlock Text="Eye Level" Foreground="#3B82F6" FontSize="9" Canvas.Left="12" Canvas.Top="116"/>
+                                <Line X1="10" Y1="130" X2="250" Y2="130" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1" StrokeDashArray="3 3"/>
+                                <TextBlock Text="Eye Level" Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="9" Canvas.Left="12" Canvas.Top="116"/>
 
                                 <!-- Chin Base Line (~ 10-14mm from bottom) -->
-                                <Line X1="10" Y1="260" X2="250" Y2="260" Stroke="#10B981" StrokeThickness="1" StrokeDashArray="3 3"/>
-                                <TextBlock Text="Chin Base" Foreground="#10B981" FontSize="9" Canvas.Left="12" Canvas.Top="246"/>
+                                <Line X1="10" Y1="260" X2="250" Y2="260" Stroke="{DynamicResource AccentSuccessBrush}" StrokeThickness="1" StrokeDashArray="3 3"/>
+                                <TextBlock Text="Chin Base" Foreground="{DynamicResource AccentSuccessBrush}" FontSize="9" Canvas.Left="12" Canvas.Top="246"/>
 
                                 <!-- Vertical Symmetry Axis -->
-                                <Line X1="130" Y1="10" X2="130" Y2="324" Stroke="#9CA3AF" StrokeThickness="0.8" StrokeDashArray="2 2"/>
+                                <Line X1="130" Y1="10" X2="130" Y2="324" Stroke="{DynamicResource BorderStrongBrush}" StrokeThickness="0.8" StrokeDashArray="2 2"/>
 
                                 <!-- Head Oval Indicator -->
-                                <Ellipse Canvas.Left="50" Canvas.Top="45" Width="160" Height="215" Stroke="#3B82F6" StrokeThickness="1" StrokeDashArray="4 4" Fill="Transparent"/>
+                                <Ellipse Canvas.Left="50" Canvas.Top="45" Width="160" Height="215" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1" StrokeDashArray="4 4" Fill="Transparent"/>
                             </Canvas>
                         </Grid>
                     </Border>
@@ -190,12 +210,12 @@
                         <!-- Printer, Price, Payment & Spool -->
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="Printer:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,4,0"/>
-                            <ComboBox ItemsSource="{Binding AvailablePrinters}" SelectedItem="{Binding SelectedPrinter}" Width="150" Height="36" Margin="0,0,10,0"/>
+                            <ComboBox ItemsSource="{Binding AvailablePrinters}" SelectedItem="{Binding SelectedPrinter}" MinWidth="150" Width="Auto" Height="36" Margin="0,0,10,0"/>
 
                             <TextBlock Text="Rate: ₹" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,4,0"/>
-                            <TextBox Text="{Binding SheetPrice, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" Width="65" Height="36" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+                            <ui:NumberBox Value="{Binding SheetPrice, Mode=TwoWay}" Minimum="0" Maximum="5000" SmallChange="5" SpinButtonPlacementMode="Compact" MinWidth="85" Width="Auto" Height="36" Margin="0,0,10,0"/>
 
-                            <ComboBox SelectedValue="{Binding PaymentMode}" SelectedValuePath="Content" Width="85" Height="36" Margin="0,0,10,0">
+                            <ComboBox SelectedValue="{Binding PaymentMode}" SelectedValuePath="Content" MinWidth="85" Width="Auto" Height="36" Margin="0,0,10,0">
                                 <ComboBoxItem Content="CASH" IsSelected="True"/>
                                 <ComboBoxItem Content="UPI"/>
                             </ComboBox>
@@ -210,7 +230,7 @@
                     </Grid>
 
                     <!-- Sheet Canvas Preview -->
-                    <Border Grid.Row="1" Background="{DynamicResource CanvasBackgroundBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True" Padding="10">
                         <Image Source="{Binding SheetPreview}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Border>
 
@@ -221,7 +241,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="Media: 4x6&quot; Photo Paper (102 x 152 mm) / A4 Glossy (210 x 297 mm) | 600 DPI Continuous Tone" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center"/>
-                        <TextBlock Grid.Column="1" Text="Zero Citizen PII Retained in Memory" Foreground="{DynamicResource BrandSuccessBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="Zero Citizen PII Retained in Memory" Foreground="{DynamicResource AccentSuccessBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     </Grid>
                 </Grid>
             </Border>
@@ -235,7 +255,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" VerticalAlignment="Center"/>
-                <ProgressBar Grid.Column="1" IsIndeterminate="True" Width="100" Height="6" Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
+                <ui:ProgressRing Grid.Column="1" IsIndeterminate="True" Width="20" Height="20" Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>

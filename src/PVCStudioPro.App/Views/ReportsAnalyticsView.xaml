@@ -96,8 +96,8 @@
                             </Border>
                             <Border Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" CornerRadius="6" Padding="14" Margin="6,0,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="Digital UPI Payments" FontWeight="SemiBold" Foreground="#0067B8"/>
-                                    <TextBlock Text="{Binding UpiPercent, StringFormat='{}{0}%'}" FontSize="24" FontWeight="Bold" Foreground="#0067B8" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Digital UPI Payments" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                    <TextBlock Text="{Binding UpiPercent, StringFormat='{}{0}%'}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -136,12 +136,12 @@
                     <TextBlock Grid.Row="0" Text="HISTORICAL PRODUCTION AUDIT LOG" Style="{StaticResource SectionHeaderStyle}"/>
                     <DataGrid Grid.Row="1" ItemsSource="{Binding AuditRecords}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="Transparent" BorderThickness="0" RowHeight="38">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Invoice No" Binding="{Binding JobNumber}" Width="110"/>
-                            <DataGridTextColumn Header="Timestamp" Binding="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm:ss'}" Width="160"/>
-                            <DataGridTextColumn Header="Document Format" Binding="{Binding DocumentType}" Width="180"/>
-                            <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="70"/>
-                            <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat='₹ {0:N2}'}" Width="110"/>
-                            <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMode}" Width="100"/>
+                            <DataGridTextColumn Header="Invoice No" Binding="{Binding JobNumber}" Width="Auto" MinWidth="100"/>
+                            <DataGridTextColumn Header="Timestamp" Binding="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm:ss'}" Width="Auto" MinWidth="150"/>
+                            <DataGridTextColumn Header="Document Format" Binding="{Binding DocumentType}" Width="Auto" MinWidth="160"/>
+                            <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="Auto" MinWidth="60"/>
+                            <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat='₹ {0:N2}'}" Width="Auto" MinWidth="100"/>
+                            <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMode}" Width="Auto" MinWidth="90"/>
                             <DataGridTextColumn Header="Target Printer" Binding="{Binding PrinterName}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>

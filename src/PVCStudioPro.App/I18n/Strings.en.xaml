@@ -170,4 +170,14 @@
     <sys:String x:Key="LblLanguage">Primary Language:</sys:String>
     <sys:String x:Key="LblUiScale">Interface Scaling:</sys:String>
 
+    <!-- Empty State & Processing -->
+    <sys:String x:Key="DropZoneHeader">Drag &amp; Drop Citizen Document Here</sys:String>
+    <sys:String x:Key="DropZoneSub">Supports Aadhaar, PAN, Voter ID, Ration, DL/RC, Passport Photos &amp; PDFs</sys:String>
+    <sys:String x:Key="DropZoneHint">or press Ctrl+O to browse file</sys:String>
+    <sys:String x:Key="RasterizingVectorPdf">Rasterizing 600 DPI Vector PDF...</sys:String>
+    <sys:String x:Key="BtnSendToPrintTray">SEND TO PRINT TRAY (Ctrl+P)</sys:String>
+    <sys:String x:Key="BtnAutoDetect">Auto-Detect (Ctrl+D)</sys:String>
+    <sys:String x:Key="BtnRotateCw">Rotate 90° (Ctrl+R)</sys:String>
+    <sys:String x:Key="BtnResetBounds">Reset (Ctrl+Z)</sys:String>
+
 </ResourceDictionary>

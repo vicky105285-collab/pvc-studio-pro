@@ -79,10 +79,10 @@
                 <StackPanel>
                     <TextBlock Text="RESTORE SAFETY VERIFICATION" Style="{StaticResource SectionHeaderStyle}"/>
 
-                    <Border Background="#FEF3C7" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,16">
+                    <Border Background="{DynamicResource StatusWarningBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,16">
                         <StackPanel>
-                            <TextBlock Text="⚠ SAFETY GUARD ENFORCED" FontWeight="Bold" Foreground="#B45309" FontSize="12.5"/>
-                            <TextBlock Text="Before restoring, PVC Studio Pro automatically creates an emergency safety copy of your live database. Existing records will not be permanently lost." Foreground="#92400E" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="16" FontSize="11.5"/>
+                            <TextBlock Text="⚠ SAFETY GUARD ENFORCED" FontWeight="Bold" Foreground="{DynamicResource StatusWarningFgBrush}" FontSize="12.5"/>
+                            <TextBlock Text="Before restoring, PVC Studio Pro automatically creates an emergency safety copy of your live database. Existing records will not be permanently lost." Foreground="{DynamicResource StatusWarningFgBrush}" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="16" FontSize="11.5"/>
                         </StackPanel>
                     </Border>
 
@@ -98,7 +98,7 @@
                         </Border>
                     </StackPanel>
 
-                    <ui:Button Command="{Binding ExecuteRestoreCommand}" Content="{DynamicResource BtnRestoreBackup}" Height="44" Background="#DC2626" Foreground="White" FontWeight="Bold" CornerRadius="4" HorizontalAlignment="Stretch"/>
+                    <ui:Button Command="{Binding ExecuteRestoreCommand}" Content="{DynamicResource BtnRestoreBackup}" Height="44" Background="{DynamicResource AccentDangerBrush}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="Bold" CornerRadius="4" HorizontalAlignment="Stretch"/>
                 </StackPanel>
             </Border>
         </Grid>

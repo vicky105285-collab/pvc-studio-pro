@@ -6,13 +6,25 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:vm="clr-namespace:PVCStudioPro.App.ViewModels"
              xmlns:controls="clr-namespace:PVCStudioPro.App.Controls"
+             xmlns:converters="clr-namespace:PVCStudioPro.App.Converters"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:ProductionWorkspaceViewModel}"
              d:DesignHeight="850" d:DesignWidth="1300"
              Focusable="True">
 
+    <UserControl.Resources>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
     <UserControl.InputBindings>
         <KeyBinding Key="Escape" Command="{Binding CloseCropDrawerCommand}"/>
+        <KeyBinding Modifiers="Ctrl" Key="O" Command="{Binding OpenDocumentFileDialogCommand}"/>
+        <KeyBinding Modifiers="Ctrl" Key="D" Command="{Binding AutoExtractCardsCommand}"/>
+        <KeyBinding Modifiers="Ctrl" Key="R" Command="{Binding RotateCropCwCommand}"/>
+        <KeyBinding Modifiers="Ctrl+Shift" Key="R" Command="{Binding RotateCropCcwCommand}"/>
+        <KeyBinding Modifiers="Ctrl" Key="Z" Command="{Binding ResetCropToAutoCommand}"/>
+        <KeyBinding Modifiers="Ctrl" Key="P" Command="{Binding StartPrintingCommand}"/>
+        <KeyBinding Key="F5" Command="{Binding StartPrintingCommand}"/>
     </UserControl.InputBindings>
 
     <Grid Margin="10,6,10,10">
@@ -24,8 +36,8 @@
 
         <!-- ================= ROW 0: TOP SUB-HEADER ACTION STRIP & ALERTS ================= -->
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
-            <!-- Google Stitch Action Strip -->
-            <Border Background="{DynamicResource StitchSurfaceBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,0,6">
+            <!-- Action Strip -->
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="10,6" Margin="0,0,0,6">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/> <!-- Document Source & Adaptive Telemetry -->
@@ -36,26 +48,26 @@
                     <!-- Left: Document Source & 5-Stage Adaptive Telemetry -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- Open Document CTA -->
-                        <ui:Button Command="{Binding OpenDocumentFileDialogCommand}" Style="{StaticResource PrimaryActionButtonStyle}" Height="32" Padding="12,0" Margin="0,0,8,0" ToolTip="Open Aadhaar PDF, PAN, Voter, or Scanned Image (Ctrl+O)">
+                        <ui:Button Command="{Binding OpenDocumentFileDialogCommand}" Style="{StaticResource PrimaryActionButtonStyle}" Height="34" Padding="14,0" Margin="0,0,8,0" ToolTip="Open Aadhaar PDF, PAN, Voter, or Scanned Image (Ctrl+O)">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📁 " FontSize="11" VerticalAlignment="Center"/>
-                                <TextBlock Text="Open Document" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                                <TextBlock Text="📁 " FontSize="12" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource BtnOpenDocument}" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
                             </StackPanel>
                         </ui:Button>
 
                         <!-- File Metadata Pill -->
-                        <Border Background="{DynamicResource StitchSurfaceContainerLowBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="0,0,6,0" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,4" Margin="0,0,6,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📄 " FontSize="11" VerticalAlignment="Center"/>
-                                <TextBlock Text="{Binding DetectedDocTitle, FallbackValue='No Document Loaded'}" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource StitchTextPrimaryBrush}" VerticalAlignment="Center" MaxWidth="190" TextTrimming="CharacterEllipsis"/>
-                                <Border Background="{DynamicResource StitchPrimaryContainerBrush}" CornerRadius="3" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="600 DPI Vector" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource StitchSecondaryContainerBrush}"/>
+                                <TextBlock Text="{Binding DetectedDocTitle, FallbackValue='No Document Loaded'}" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" MaxWidth="220" TextTrimming="CharacterEllipsis"/>
+                                <Border Background="{DynamicResource StatusInfoBgBrush}" BorderBrush="{DynamicResource StatusInfoFgBrush}" BorderThickness="1" CornerRadius="3" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="600 DPI Vector" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource StatusInfoFgBrush}"/>
                                 </Border>
                             </StackPanel>
                         </Border>
 
                         <!-- 5-Stage Adaptive AI Detection Telemetry Badge -->
-                        <Border Background="{Binding ConfidenceBadgeBrush}" CornerRadius="6" Padding="8,4" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="{Binding HasLoadedDocument, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Border Background="{Binding ConfidenceBadgeBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="8,4" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="{Binding HasLoadedDocument, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🛡️ " FontSize="10" VerticalAlignment="Center"/>
                                 <TextBlock Text="5-Stage: " FontWeight="SemiBold" FontSize="10.5" Foreground="{Binding ConfidenceTextBrush}" VerticalAlignment="Center"/>
@@ -69,58 +81,58 @@
                         <ComboBox ItemsSource="{Binding TemplateOptions}"
                                   SelectedItem="{Binding SelectedTemplateOption}"
                                   DisplayMemberPath="FormattedLabel"
-                                  Width="190" Height="30" Margin="0,0,6,0"
+                                  MinWidth="190" MaxWidth="320" Height="32" Margin="0,0,6,0"
                                   ToolTip="Select or override calibrated government template"/>
                     </StackPanel>
 
                     <!-- Right: Pre-Flight Processing Controls -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- Auto-Detect Bounds (Ctrl+D) -->
-                        <ui:Button Command="{Binding AutoExtractCardsCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="8,0" Margin="0,0,4,0" ToolTip="Auto-Detect Card Bounds (Ctrl+D)">
+                        <ui:Button Command="{Binding AutoExtractCardsCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="32" Padding="10,0" Margin="0,0,4,0" ToolTip="Auto-Detect Card Bounds (Ctrl+D)">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="✨ " FontSize="10" VerticalAlignment="Center"/>
-                                <TextBlock Text="Auto-Detect" FontWeight="SemiBold" FontSize="10.5" VerticalAlignment="Center"/>
+                                <TextBlock Text="✨ " FontSize="11" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource BtnAutoDetect}" FontWeight="SemiBold" FontSize="10.5" VerticalAlignment="Center"/>
                             </StackPanel>
                         </ui:Button>
 
                         <!-- Fine Tilt Straighten Slider with 'ROT' label and angle readout -->
-                        <Border Background="{DynamicResource StitchSurfaceContainerLowBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="6" Padding="6,2" Margin="0,0,4,0" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2" Margin="0,0,4,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="ROT" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource StitchTextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                <TextBlock Text="ROT" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                 <Slider Minimum="-45" Maximum="45" SmallChange="0.5" LargeChange="5.0"
                                         Value="{Binding StraightenAngle, Mode=TwoWay}"
-                                        Width="70" VerticalAlignment="Center" ToolTip="Fine Tilt Straighten (-45° to +45°)"/>
+                                        Width="76" VerticalAlignment="Center" ToolTip="Fine Tilt Straighten (-45° to +45°)"/>
                                 <TextBlock Text="{Binding StraightenAngle, StringFormat={}{0:+0.0;-0.0;0.0}°}"
                                            FontWeight="Bold" FontSize="10" FontFamily="Consolas" Width="38"
-                                           TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource StitchSecondaryBrush}" Margin="2,0,0,0"/>
+                                           TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="2,0,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <!-- 90° CCW / CW Buttons -->
-                        <ui:Button Command="{Binding RotateCropCcwCommand}" Content="⟲" Height="30" Width="28" Padding="0" FontSize="12" Margin="0,0,2,0" ToolTip="Rotate 90° CCW"/>
-                        <ui:Button Command="{Binding RotateCropCwCommand}" Content="⟳" Height="30" Width="28" Padding="0" FontSize="12" Margin="0,0,4,0" ToolTip="Rotate 90° CW"/>
+                        <ui:Button Command="{Binding RotateCropCcwCommand}" Content="⟲" Height="32" Width="30" Padding="0" FontSize="12" Margin="0,0,2,0" ToolTip="Rotate 90° CCW (Ctrl+Shift+R)"/>
+                        <ui:Button Command="{Binding RotateCropCwCommand}" Content="⟳" Height="32" Width="30" Padding="0" FontSize="12" Margin="0,0,4,0" ToolTip="Rotate 90° CW (Ctrl+R)"/>
 
                         <!-- Shadow Purge Filter Toggle -->
-                        <ToggleButton IsChecked="{Binding IsShadowPurge}" Command="{Binding ToggleShadowPurgeCommand}" Height="30" Padding="6,0" Margin="0,0,4,0" ToolTip="Shadow Purge illumination filter">
+                        <ToggleButton IsChecked="{Binding IsShadowPurge}" Command="{Binding ToggleShadowPurgeCommand}" Height="32" Padding="8,0" Margin="0,0,4,0" ToolTip="Shadow Purge illumination filter">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="☀️ " FontSize="10" VerticalAlignment="Center"/>
+                                <TextBlock Text="☀️ " FontSize="11" VerticalAlignment="Center"/>
                                 <TextBlock Text="Shadow Purge" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </ToggleButton>
 
                         <!-- Mask First 8 UID Toggle -->
-                        <ToggleButton IsChecked="{Binding IsMaskAadhaar}" Command="{Binding ToggleMaskAadhaarCommand}" Height="30" Padding="6,0" Margin="0,0,4,0" ToolTip="UIDAI Compliant Aadhaar Masking (First 8 Digits Redacted)">
+                        <ToggleButton IsChecked="{Binding IsMaskAadhaar}" Command="{Binding ToggleMaskAadhaarCommand}" Height="32" Padding="8,0" Margin="0,0,4,0" ToolTip="UIDAI Compliant Aadhaar Masking (First 8 Digits Redacted)">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔒 " FontSize="10" VerticalAlignment="Center"/>
+                                <TextBlock Text="🔒 " FontSize="11" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mask UID" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                <Border Background="#006C4A" CornerRadius="3" Padding="3,1" Margin="3,0,0,0">
-                                    <TextBlock Text="UIDAI" FontSize="8" FontWeight="Bold" Foreground="White"/>
+                                <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="3" Padding="3,1" Margin="3,0,0,0">
+                                    <TextBlock Text="UIDAI" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource StatusSuccessFgBrush}"/>
                                 </Border>
                             </StackPanel>
                         </ToggleButton>
 
                         <!-- Aspect Ratio Presets Selector -->
-                        <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedCropRatio}" Height="30" Width="130" Margin="0,0,4,0" ToolTip="Physical Card Aspect Ratio Standard">
+                        <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedCropRatio}" Height="32" MinWidth="130" Margin="0,0,4,0" ToolTip="Physical Card Aspect Ratio Standard">
                             <ComboBoxItem Content="ISO CR-80" Tag="Cr80Card"/>
                             <ComboBoxItem Content="Aadhaar Pouch" Tag="AadhaarFullPouch"/>
                             <ComboBoxItem Content="Passport (35×45)" Tag="PassportPhoto"/>
@@ -132,21 +144,21 @@
             </Border>
 
             <!-- PASSWORD PROMPT BAR (Conditional - Appears only when required) -->
-            <Border Background="#FEF3C7" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,6" Visibility="{Binding IsPasswordPromptVisible, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+            <Border Background="{DynamicResource StatusWarningBgBrush}" BorderBrush="{DynamicResource AccentWarningBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="12,8" Margin="0,0,0,6" Visibility="{Binding IsPasswordPromptVisible, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="🔒 Document is Password-Protected. Enter PDF Password:" FontWeight="Bold" Foreground="#92400E" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="0" Text="🔒 Document is Password-Protected. Enter PDF Password:" FontWeight="Bold" Foreground="{DynamicResource StatusWarningFgBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <TextBox Grid.Column="1" Text="{Binding PasswordInput, UpdateSourceTrigger=PropertyChanged}" Height="32" VerticalContentAlignment="Center" Margin="0,0,12,0"/>
-                    <ui:Button Grid.Column="2" Command="{Binding UnlockPasswordCommand}" Content="Unlock &amp; Extract Cards" Height="32" Padding="14,0" Background="#B45309" Foreground="White" FontWeight="Bold" CornerRadius="4"/>
+                    <ui:Button Grid.Column="2" Command="{Binding UnlockPasswordCommand}" Content="Unlock &amp; Extract Cards" Height="32" Padding="14,0" Background="{DynamicResource AccentWarningBrush}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="Bold" CornerRadius="{StaticResource RadiusSmall}"/>
                 </Grid>
             </Border>
 
             <!-- LOW CONFIDENCE AMBER BANNER (Conditional - Appears when detection confidence < 85%) -->
-            <Border Background="#FFFBEB" BorderBrush="#F59E0B" BorderThickness="1.5" CornerRadius="6" Padding="10,6" Margin="0,0,0,6"
+            <Border Background="{DynamicResource StatusWarningBgBrush}" BorderBrush="{DynamicResource AccentWarningBrush}" BorderThickness="1.5" CornerRadius="{StaticResource RadiusSmall}" Padding="10,6" Margin="0,0,0,6"
                     Visibility="{Binding IsLowConfidenceBannerVisible, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -158,16 +170,16 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="⚠️" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding LowConfidenceWarningTitle}" FontWeight="Bold" Foreground="#B45309" FontSize="11.5"/>
-                        <TextBlock Text="{Binding LowConfidenceWarningDetails}" Foreground="#92400E" FontSize="10.5"/>
+                        <TextBlock Text="{Binding LowConfidenceWarningTitle}" FontWeight="Bold" Foreground="{DynamicResource StatusWarningFgBrush}" FontSize="11.5"/>
+                        <TextBlock Text="{Binding LowConfidenceWarningDetails}" Foreground="{DynamicResource StatusWarningFgBrush}" FontSize="10.5"/>
                     </StackPanel>
-                    <ui:Button Grid.Column="2" Command="{Binding OpenCropDrawerCommand}" CommandParameter="Front Card" Content="Review &amp; Adjust Bounds" Height="28" Padding="10,0" Background="#F59E0B" Foreground="White" FontWeight="SemiBold" CornerRadius="4"/>
+                    <ui:Button Grid.Column="2" Command="{Binding OpenCropDrawerCommand}" CommandParameter="Front Card" Content="Review &amp; Adjust Bounds" Height="28" Padding="10,0" Background="{DynamicResource AccentWarningBrush}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" CornerRadius="{StaticResource RadiusSmall}"/>
                     <ui:Button Grid.Column="4" Command="{Binding DismissLowConfidenceBannerCommand}" Content="Accept Auto Bounds" Height="28" Padding="10,0" Style="{StaticResource SecondaryActionButtonStyle}"/>
                 </Grid>
             </Border>
 
             <!-- OPERATOR PRINT VERIFICATION BANNER (Conditional - Appears after SpoolerProcessingCompleted) -->
-            <Border Background="#EFF6FF" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="6" Padding="10,6" Margin="0,0,0,6"
+            <Border Background="{DynamicResource StatusInfoBgBrush}" BorderBrush="{DynamicResource StatusInfoFgBrush}" BorderThickness="1.5" CornerRadius="{StaticResource RadiusSmall}" Padding="10,6" Margin="0,0,0,6"
                     Visibility="{Binding IsReprintVerificationPromptVisible, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -179,11 +191,11 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="🖨️" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="Print Spooled to Hardware — Please Verify Physical Card Output" FontWeight="Bold" Foreground="#1E40AF" FontSize="11.5"/>
-                        <TextBlock Text="Check physical print quality for ribbon scuffs, banding, or misalignment before billing customer." Foreground="#1D4ED8" FontSize="10.5"/>
+                        <TextBlock Text="Print Spooled to Hardware — Please Verify Physical Card Output" FontWeight="Bold" Foreground="{DynamicResource StatusInfoFgBrush}" FontSize="11.5"/>
+                        <TextBlock Text="Check physical print quality for ribbon scuffs, banding, or misalignment before billing customer." Foreground="{DynamicResource StatusInfoFgBrush}" FontSize="10.5"/>
                     </StackPanel>
-                    <ui:Button Grid.Column="2" Command="{Binding ConfirmPrintOutputCommand}" Content="✓ Print Verified (Confirm &amp; Bill)" Height="28" Padding="12,0" Background="#16A34A" Foreground="White" FontWeight="Bold" CornerRadius="4"/>
-                    <ui:Button Grid.Column="4" Command="{Binding ReportDefectAndReprintCommand}" CommandParameter="MisalignedOrDefective" Content="⚠️ Defect / Reprint Needed" Height="28" Padding="12,0" Background="#DC2626" Foreground="White" FontWeight="SemiBold" CornerRadius="4"/>
+                    <ui:Button Grid.Column="2" Command="{Binding ConfirmPrintOutputCommand}" Content="✓ Print Verified (Confirm &amp; Bill)" Height="28" Padding="12,0" Background="{DynamicResource AccentSuccessBrush}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="Bold" CornerRadius="{StaticResource RadiusSmall}"/>
+                    <ui:Button Grid.Column="4" Command="{Binding ReportDefectAndReprintCommand}" CommandParameter="MisalignedOrDefective" Content="⚠️ Defect / Reprint Needed" Height="28" Padding="12,0" Background="{DynamicResource AccentDangerBrush}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" CornerRadius="{StaticResource RadiusSmall}"/>
                 </Grid>
             </Border>
         </StackPanel>
@@ -191,12 +203,12 @@
         <!-- ================= ROW 1: SPLIT STAGE (8 COLS CANVAS + 4 COLS INSPECTOR) ================= -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.85*"/> <!-- Left 8 Cols: Dark Viewport Document Canvas -->
+                <ColumnDefinition Width="1.85*"/> <!-- Left 8 Cols: Viewport Document Canvas -->
                 <ColumnDefinition Width="385"/>    <!-- Right 4 Cols: Fluent Inspector -->
             </Grid.ColumnDefinitions>
 
-            <!-- ================= LEFT 8 COLS: Dark Viewport Canvas Stage ================= -->
-            <Border Grid.Column="0" Background="{DynamicResource StitchInverseSurfaceBrush}" BorderBrush="#16273E" BorderThickness="1" CornerRadius="8" Margin="0,0,10,0" ClipToBounds="True">
+            <!-- ================= LEFT 8 COLS: Viewport Canvas Stage ================= -->
+            <Border Grid.Column="0" Background="{DynamicResource PreviewCanvasBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Margin="0,0,10,0" ClipToBounds="True">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/> <!-- Top Telemetry & Switcher Strip -->
@@ -205,7 +217,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- Top Telemetry & Canvas Mode Strip -->
-                    <Border Grid.Row="0" Background="#162232" BorderBrush="#2D3F55" BorderThickness="0,0,0,1" Padding="10,6">
+                    <Border Grid.Row="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="10,6">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -215,26 +227,26 @@
 
                             <!-- Telemetry Chip -->
                             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Border Background="#0E1C2F" BorderBrush="#006C4A" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="● " FontSize="8" Foreground="#85F8C4" VerticalAlignment="Center"/>
-                                        <TextBlock Text="CANVAS: A4 600 DPI • OPENGL ACCELERATED" FontWeight="Bold" FontSize="9" Foreground="#85F8C4" VerticalAlignment="Center"/>
+                                        <TextBlock Text="● " FontSize="8" Foreground="{DynamicResource StatusSuccessFgBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="CANVAS: A4 600 DPI • HARDWARE ACCELERATED" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource StatusSuccessFgBrush}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
 
                             <!-- Canvas Mode Switcher Buttons -->
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <ui:Button Command="{Binding SetCanvasTabCommand}" CommandParameter="0" Height="26" Padding="10,0" Margin="0,0,6,0"
-                                           Background="#0E1C2F" Foreground="White" BorderBrush="#006C4A" BorderThickness="1" CornerRadius="4">
+                                <ui:Button Command="{Binding SetCanvasTabCommand}" CommandParameter="0" Height="28" Padding="12,0" Margin="0,0,6,0"
+                                           Background="{DynamicResource NeutralSurfaceBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="📐 " FontSize="10" VerticalAlignment="Center"/>
                                         <TextBlock Text="Crop &amp; Loupe Studio" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </ui:Button>
 
-                                <ui:Button Command="{Binding SetCanvasTabCommand}" CommandParameter="1" Height="26" Padding="10,0"
-                                           Background="#0E1C2F" Foreground="White" BorderBrush="#334155" BorderThickness="1" CornerRadius="4">
+                                <ui:Button Command="{Binding SetCanvasTabCommand}" CommandParameter="1" Height="28" Padding="12,0"
+                                           Background="{DynamicResource NeutralSurfaceBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="🖨️ " FontSize="10" VerticalAlignment="Center"/>
                                         <TextBlock Text="Print Sheet Layout" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -245,16 +257,16 @@
                             <!-- Alignment Guidelines & Nudge Controls -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                 <CheckBox IsChecked="{Binding ShowCutMarks}" Command="{Binding ToggleCutMarksCommand}" Margin="0,0,6,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Cut" FontSize="10" Foreground="#CBD5E1"/>
+                                    <TextBlock Text="Cut" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </CheckBox>
                                 <CheckBox IsChecked="{Binding ShowFoldLine}" Command="{Binding ToggleFoldLineCommand}" Margin="0,0,6,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Fold" FontSize="10" Foreground="#CBD5E1"/>
+                                    <TextBlock Text="Fold" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </CheckBox>
                                 <CheckBox IsChecked="{Binding MirrorMode}" Command="{Binding ToggleMirrorModeCommand}" Margin="0,0,8,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Mirror" FontSize="10" Foreground="#CBD5E1"/>
+                                    <TextBlock Text="Mirror" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </CheckBox>
 
-                                <TextBlock Text="Nudge:" FontSize="9.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                                <TextBlock Text="Nudge:" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,3,0"/>
                                 <ui:Button Command="{Binding NudgeFineCommand}" CommandParameter="LEFT" Content="◀" Height="22" Width="22" Padding="0" FontSize="8.5" Margin="0,0,2,0" ToolTip="Nudge Left 0.1 mm"/>
                                 <ui:Button Command="{Binding NudgeFineCommand}" CommandParameter="RIGHT" Content="▶" Height="22" Width="22" Padding="0" FontSize="8.5" Margin="0,0,2,0" ToolTip="Nudge Right 0.1 mm"/>
                                 <ui:Button Command="{Binding NudgeFineCommand}" CommandParameter="UP" Content="▲" Height="22" Width="22" Padding="0" FontSize="8.5" Margin="0,0,2,0" ToolTip="Nudge Up 0.1 mm"/>
@@ -275,35 +287,57 @@
 
                             <!-- Tab 0: Interactive Visual Crop Canvas with Dual Bounds & Live 3x Loupe -->
                             <TabItem>
-                                <Border Background="#162032" CornerRadius="6" BorderBrush="#283548" BorderThickness="1" ClipToBounds="True">
-                                    <controls:InteractiveCropCanvas
-                                        SourceImage="{Binding CropSourceImage}"
-                                        CropX="{Binding CropX, Mode=TwoWay}"
-                                        CropY="{Binding CropY, Mode=TwoWay}"
-                                        CropWidth="{Binding CropWidth, Mode=TwoWay}"
-                                        CropHeight="{Binding CropHeight, Mode=TwoWay}"
-                                        RotationAngle="{Binding StraightenAngle, Mode=TwoWay}"
-                                        SelectedAspectRatio="{Binding SelectedCropRatio, Mode=TwoWay}"
-                                        IsPerspectiveMode="{Binding IsPerspectiveCropMode, Mode=TwoWay}"
-                                        Corner1X="{Binding CropCorner1X, Mode=TwoWay}"
-                                        Corner1Y="{Binding CropCorner1Y, Mode=TwoWay}"
-                                        Corner2X="{Binding CropCorner2X, Mode=TwoWay}"
-                                        Corner2Y="{Binding CropCorner2Y, Mode=TwoWay}"
-                                        Corner3X="{Binding CropCorner3X, Mode=TwoWay}"
-                                        Corner3Y="{Binding CropCorner3Y, Mode=TwoWay}"
-                                        Corner4X="{Binding CropCorner4X, Mode=TwoWay}"
-                                        Corner4Y="{Binding CropCorner4Y, Mode=TwoWay}"/>
-                                </Border>
+                                <Grid>
+                                    <!-- Empty State Drop Zone when no document is loaded -->
+                                    <Grid Margin="24"
+                                          Visibility="{Binding HasLoadedDocument, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                        <Rectangle Stroke="{DynamicResource BorderStrongBrush}"
+                                                   StrokeThickness="2"
+                                                   StrokeDashArray="4 4"
+                                                   RadiusX="8"
+                                                   RadiusY="8"
+                                                   Fill="{DynamicResource CardSubtleBackgroundBrush}" />
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32">
+                                            <ui:SymbolIcon Symbol="FolderOpen24" FontSize="44" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,16"/>
+                                            <TextBlock Text="{DynamicResource DropZoneHeader}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,8" TextWrapping="Wrap" TextAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource DropZoneSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,16" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="500"/>
+                                            <ui:Button Command="{Binding OpenDocumentFileDialogCommand}" Style="{StaticResource PrimaryActionButtonStyle}" Content="{DynamicResource BtnOpenDocument}" HorizontalAlignment="Center" Height="38" Padding="18,0"/>
+                                            <TextBlock Text="{DynamicResource DropZoneHint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Active Crop Canvas when document is loaded -->
+                                    <Border Background="{DynamicResource PreviewCanvasBgBrush}" CornerRadius="{StaticResource RadiusSmall}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" ClipToBounds="True"
+                                            Visibility="{Binding HasLoadedDocument, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <controls:InteractiveCropCanvas
+                                            SourceImage="{Binding CropSourceImage}"
+                                            CropX="{Binding CropX, Mode=TwoWay}"
+                                            CropY="{Binding CropY, Mode=TwoWay}"
+                                            CropWidth="{Binding CropWidth, Mode=TwoWay}"
+                                            CropHeight="{Binding CropHeight, Mode=TwoWay}"
+                                            RotationAngle="{Binding StraightenAngle, Mode=TwoWay}"
+                                            SelectedAspectRatio="{Binding SelectedCropRatio, Mode=TwoWay}"
+                                            IsPerspectiveMode="{Binding IsPerspectiveCropMode, Mode=TwoWay}"
+                                            Corner1X="{Binding CropCorner1X, Mode=TwoWay}"
+                                            Corner1Y="{Binding CropCorner1Y, Mode=TwoWay}"
+                                            Corner2X="{Binding CropCorner2X, Mode=TwoWay}"
+                                            Corner2Y="{Binding CropCorner2Y, Mode=TwoWay}"
+                                            Corner3X="{Binding CropCorner3X, Mode=TwoWay}"
+                                            Corner3Y="{Binding CropCorner3Y, Mode=TwoWay}"
+                                            Corner4X="{Binding CropCorner4X, Mode=TwoWay}"
+                                            Corner4Y="{Binding CropCorner4Y, Mode=TwoWay}"/>
+                                    </Border>
+                                </Grid>
                             </TabItem>
 
                             <!-- Tab 1: Rendered Physical Sheet Layout on Real Paper -->
                             <TabItem>
-                                <Grid Background="#162032">
-                                    <Border Background="White" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Background="{DynamicResource PreviewCanvasBgBrush}">
+                                    <Border Background="White" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <Border.Effect>
-                                            <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.35"/>
+                                            <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.3"/>
                                         </Border.Effect>
-                                        <Image Source="{Binding SheetPreviewImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Image Source="{Binding SheetPreviewImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
                                     </Border>
                                 </Grid>
                             </TabItem>
@@ -311,7 +345,7 @@
                     </Grid>
 
                     <!-- Bottom Footnote Strip -->
-                    <Border Grid.Row="2" Background="#162232" BorderBrush="#2D3F55" BorderThickness="0,1,0,0" Padding="12,4">
+                    <Border Grid.Row="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="12,5">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -319,11 +353,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Orientation="Horizontal">
-                                <TextBlock Text="🟢 Front Crop Locked (ISO ID-1)" FontSize="9.5" FontWeight="SemiBold" Foreground="#34D399" Margin="0,0,12,0"/>
-                                <TextBlock Text="🟣 Back Crop Synchronized" FontSize="9.5" FontWeight="SemiBold" Foreground="#A78BFA" Margin="0,0,12,0"/>
-                                <TextBlock Text="Space + Drag to Pan Sheet" FontSize="9.5" Foreground="#94A3B8"/>
+                                <TextBlock Text="🟢 Front Crop Locked (ISO ID-1)" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource StatusSuccessFgBrush}" Margin="0,0,12,0"/>
+                                <TextBlock Text="🟣 Back Crop Synchronized" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,12,0"/>
+                                <TextBlock Text="Space + Drag to Pan Sheet" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}"/>
                             </StackPanel>
-                            <TextBlock Grid.Column="2" Text="{Binding PageDimensionsText}" FontSize="9.5" FontWeight="SemiBold" Foreground="#64748B"/>
+                            <TextBlock Grid.Column="2" Text="{Binding PageDimensionsText}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </Grid>
                     </Border>
                 </Grid>
@@ -343,10 +377,10 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                                     <TextBlock Text="📐 " FontSize="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="CROP GEOMETRY &amp; ANCHORS" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource StitchTextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="CROP GEOMETRY &amp; ANCHORS" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
-                                <Border Grid.Column="1" Background="#006C4A" CornerRadius="4" Padding="6,2">
-                                    <TextBlock Text="ISO 7810 ID-1" FontWeight="Bold" FontSize="9" Foreground="White"/>
+                                <Border Grid.Column="1" Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2">
+                                    <TextBlock Text="ISO 7810 ID-1" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource StatusSuccessFgBrush}"/>
                                 </Border>
                             </Grid>
 
@@ -359,24 +393,24 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Front Card MM Box -->
-                                <Border Grid.Column="0" Background="{DynamicResource StitchSurfaceContainerLowBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+                                <Border Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,6">
                                     <StackPanel>
-                                        <TextBlock Text="FRONT (SLOT 1)" FontWeight="Bold" FontSize="9.5" Foreground="#006C4A" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{DynamicResource LblFrontFace}" FontWeight="Bold" FontSize="9.5" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4"/>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="X (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
+                                                <TextBlock Text="X (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock Text="{Binding FrontCropXMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
-                                                <TextBlock Text="W (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="W (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                                 <TextBlock Text="{Binding FrontCropWMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1">
-                                                <TextBlock Text="Y (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
+                                                <TextBlock Text="Y (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock Text="{Binding FrontCropYMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
-                                                <TextBlock Text="H (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="H (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                                 <TextBlock Text="{Binding FrontCropHMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
                                             </StackPanel>
                                         </Grid>
@@ -384,24 +418,24 @@
                                 </Border>
 
                                 <!-- Back Card MM Box -->
-                                <Border Grid.Column="2" Background="{DynamicResource StitchSurfaceContainerLowBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+                                <Border Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,6">
                                     <StackPanel>
-                                        <TextBlock Text="BACK (SLOT 2)" FontWeight="Bold" FontSize="9.5" Foreground="#4F46E5" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{DynamicResource LblBackFace}" FontWeight="Bold" FontSize="9.5" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4"/>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="X (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
+                                                <TextBlock Text="X (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock Text="{Binding BackCropXMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
-                                                <TextBlock Text="W (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="W (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                                 <TextBlock Text="{Binding BackCropWMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1">
-                                                <TextBlock Text="Y (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
+                                                <TextBlock Text="Y (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                 <TextBlock Text="{Binding BackCropYMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
-                                                <TextBlock Text="H (mm):" FontSize="8.5" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="H (mm):" FontSize="8.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                                 <TextBlock Text="{Binding BackCropHMm, StringFormat='{}{0:F1}'}" FontWeight="Bold" FontSize="10.5"/>
                                             </StackPanel>
                                         </Grid>
@@ -436,7 +470,7 @@
                                     <ColumnDefinition Width="6"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <ui:Button Grid.Column="0" Command="{Binding ResetCropToAutoCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="4,0" FontSize="10" Content="Reset Bounds" ToolTip="Reset to AI Calibrated Bounds"/>
+                                <ui:Button Grid.Column="0" Command="{Binding ResetCropToAutoCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="4,0" FontSize="10" Content="{DynamicResource BtnResetBounds}" ToolTip="Reset to AI Calibrated Bounds (Ctrl+Z)"/>
                                 <ui:Button Grid.Column="2" Command="{Binding OpenSavePresetDialogCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="4,0" FontSize="10" Content="Save Preset..." ToolTip="Save custom physical card dimensions"/>
                             </Grid>
                         </StackPanel>
@@ -452,10 +486,10 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                                     <TextBlock Text="👁️ " FontSize="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="REAL-TIME CROP PREVIEWS" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource StitchTextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="REAL-TIME CROP PREVIEWS" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
-                                <Border Grid.Column="1" Background="{DynamicResource StitchSurfaceContainerHighBrush}" CornerRadius="4" Padding="6,2">
-                                    <TextBlock Text="1:1 SCALED" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
+                                <Border Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2">
+                                    <TextBlock Text="1:1 SCALED" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </Border>
                             </Grid>
 
@@ -468,31 +502,31 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Front Preview -->
-                                <Border Grid.Column="0" Background="{DynamicResource StitchSurfaceContainerLowestBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="6">
+                                <Border Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6">
                                     <StackPanel>
                                         <Grid Margin="0,0,0,4">
-                                            <TextBlock Text="SLOT 1 • FRONT" FontWeight="Bold" FontSize="9" Foreground="#006C4A"/>
-                                            <Border Background="#006C4A" CornerRadius="3" Padding="4,1" HorizontalAlignment="Right" Visibility="{Binding IsMaskAadhaar, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                <TextBlock Text="MASKED" FontSize="7.5" FontWeight="Bold" Foreground="White"/>
+                                            <TextBlock Text="{DynamicResource LblFrontFace}" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                            <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="3" Padding="4,1" HorizontalAlignment="Right" Visibility="{Binding IsMaskAadhaar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <TextBlock Text="MASKED" FontSize="7.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccessFgBrush}"/>
                                             </Border>
                                         </Grid>
-                                        <Border Height="95" Background="White" CornerRadius="4" ClipToBounds="True">
-                                            <Image Source="{Binding FrontCardImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Border Height="95" Background="White" CornerRadius="{StaticResource RadiusSmall}" ClipToBounds="True">
+                                            <Image Source="{Binding FrontCardImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
                                         </Border>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Back Preview -->
-                                <Border Grid.Column="2" Background="{DynamicResource StitchSurfaceContainerLowestBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="6">
+                                <Border Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6">
                                     <StackPanel>
                                         <Grid Margin="0,0,0,4">
-                                            <TextBlock Text="SLOT 2 • BACK" FontWeight="Bold" FontSize="9" Foreground="#4F46E5"/>
-                                            <Border Background="#4F46E5" CornerRadius="3" Padding="4,1" HorizontalAlignment="Right">
-                                                <TextBlock Text="QR OK" FontSize="7.5" FontWeight="Bold" Foreground="White"/>
+                                            <TextBlock Text="{DynamicResource LblBackFace}" FontWeight="Bold" FontSize="9" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                            <Border Background="{DynamicResource StatusInfoBgBrush}" BorderBrush="{DynamicResource StatusInfoFgBrush}" BorderThickness="1" CornerRadius="3" Padding="4,1" HorizontalAlignment="Right">
+                                                <TextBlock Text="QR OK" FontSize="7.5" FontWeight="Bold" Foreground="{DynamicResource StatusInfoFgBrush}"/>
                                             </Border>
                                         </Grid>
-                                        <Border Height="95" Background="White" CornerRadius="4" ClipToBounds="True">
-                                            <Image Source="{Binding BackCardImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Border Height="95" Background="White" CornerRadius="{StaticResource RadiusSmall}" ClipToBounds="True">
+                                            <Image Source="{Binding BackCardImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
                                         </Border>
                                     </StackPanel>
                                 </Border>
@@ -505,8 +539,8 @@
                                     <ColumnDefinition Width="6"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <ui:Button Grid.Column="0" Command="{Binding SwapCardFacesCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="4,0" FontSize="10.5" Content="⇄ Swap Faces"/>
-                                <ui:Button Grid.Column="2" Command="{Binding RotateCards90Command}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="4,0" FontSize="10.5" Content="↻ Rotate 90°"/>
+                                <ui:Button Grid.Column="0" Command="{Binding SwapCardFacesCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="6,0" FontSize="10.5" Content="⇄ Swap Faces"/>
+                                <ui:Button Grid.Column="2" Command="{Binding RotateCards90Command}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="6,0" FontSize="10.5" Content="↻ Rotate 90°"/>
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -521,28 +555,28 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                                     <TextBlock Text="⚡ " FontSize="11" VerticalAlignment="Center"/>
-                                    <TextBlock Text="PIPELINE TELEMETRY" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource StitchTextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="PIPELINE TELEMETRY" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
-                                <Border Grid.Column="1" Background="#ECFDF5" BorderBrush="#059669" BorderThickness="1" CornerRadius="4" Padding="6,1">
-                                    <TextBlock Text="ZERO-LOSS RGB" FontWeight="Bold" FontSize="8.5" Foreground="#047857"/>
+                                <Border Grid.Column="1" Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="6,1">
+                                    <TextBlock Text="ZERO-LOSS RGB" FontWeight="Bold" FontSize="8.5" Foreground="{DynamicResource StatusSuccessFgBrush}"/>
                                 </Border>
                             </Grid>
 
                             <Grid Margin="0,2,0,2">
-                                <TextBlock Text="Render Engine:" FontSize="9.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
-                                <TextBlock Text="{Binding RenderingEngineInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource StitchTextPrimaryBrush}"/>
+                                <TextBlock Text="Render Engine:" FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding RenderingEngineInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}"/>
                             </Grid>
                             <Grid Margin="0,2,0,2">
-                                <TextBlock Text="Rasterizer DPI:" FontSize="9.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
-                                <TextBlock Text="{Binding OutputDpiInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource StitchTextPrimaryBrush}"/>
+                                <TextBlock Text="Rasterizer DPI:" FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding OutputDpiInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}"/>
                             </Grid>
                             <Grid Margin="0,2,0,2">
-                                <TextBlock Text="Safe Memory Lease:" FontSize="9.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
-                                <TextBlock Text="{Binding MemoryLeaseInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="#006C4A"/>
+                                <TextBlock Text="Safe Memory Lease:" FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding MemoryLeaseInfo}" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource StatusSuccessFgBrush}"/>
                             </Grid>
                             <Grid Margin="0,2,0,0">
-                                <TextBlock Text="Color Gamut:" FontSize="9.5" Foreground="{DynamicResource StitchTextSecondaryBrush}"/>
-                                <TextBlock Text="Rec.709 sRGB Preserved" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource StitchTextPrimaryBrush}"/>
+                                <TextBlock Text="Color Gamut:" FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="Rec.709 sRGB Preserved" FontWeight="SemiBold" FontSize="9.5" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}"/>
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -553,22 +587,22 @@
                             <Grid Margin="0,0,0,8">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="🖨️ " FontSize="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="PHYSICAL TRAY ROUTING &amp; SPOOL" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource StitchTextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="PHYSICAL TRAY ROUTING &amp; SPOOL" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
 
                             <!-- Active Jig Pill -->
-                            <Border Background="{DynamicResource StitchSurfaceContainerLowBrush}" BorderBrush="{DynamicResource StitchSurfaceContainerHighBrush}" BorderThickness="1" CornerRadius="5" Padding="8,4" Margin="0,0,0,8">
+                            <Border Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,4" Margin="0,0,0,8">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="JIG: " FontWeight="Bold" FontSize="9.5" Foreground="{DynamicResource StitchSecondaryBrush}"/>
-                                    <TextBlock Text="{Binding ActiveJigName}" FontWeight="SemiBold" FontSize="9.5" Foreground="{DynamicResource StitchTextPrimaryBrush}"/>
+                                    <TextBlock Text="JIG: " FontWeight="Bold" FontSize="9.5" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                    <TextBlock Text="{Binding ActiveJigName}" FontWeight="SemiBold" FontSize="9.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Target Windows Printer -->
                             <StackPanel Margin="0,0,0,6">
-                                <TextBlock Text="Target Windows Printer:" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,0,0,2"/>
-                                <ComboBox ItemsSource="{Binding PrinterList}" SelectedItem="{Binding SelectedPrinter}" Height="30" FontSize="11"/>
+                                <TextBlock Text="{DynamicResource LblPrinterDevice}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
+                                <ComboBox ItemsSource="{Binding PrinterList}" SelectedItem="{Binding SelectedPrinter}" Height="32" FontSize="11"/>
                             </StackPanel>
 
                             <!-- Copies & Fee -->
@@ -579,34 +613,34 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Copies:" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,0,0,2"/>
-                                    <TextBox Text="{Binding Copies}" Height="30" VerticalContentAlignment="Center" FontSize="11"/>
+                                    <TextBlock Text="{DynamicResource LblCopies}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
+                                    <ui:NumberBox Value="{Binding Copies, Mode=TwoWay}" Minimum="1" Maximum="1000" SmallChange="1" Height="32" SpinButtonPlacementMode="Inline" VerticalContentAlignment="Center" FontSize="11"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Fee (₹):" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,0,0,2"/>
-                                    <TextBox Text="{Binding CardFee, StringFormat='F2'}" Height="30" VerticalContentAlignment="Center" FontWeight="Bold" FontSize="11"/>
+                                    <TextBlock Text="{DynamicResource LblCardPrice}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
+                                    <ui:NumberBox Value="{Binding CardFee, Mode=TwoWay}" Minimum="0" Maximum="50000" SmallChange="5" Height="32" SpinButtonPlacementMode="Inline" VerticalContentAlignment="Center" FontWeight="Bold" FontSize="11"/>
                                 </StackPanel>
                             </Grid>
 
                             <!-- Payment Mode -->
                             <StackPanel Margin="0,0,0,8">
-                                <TextBlock Text="Payment Mode:" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource StitchTextSecondaryBrush}" Margin="0,0,0,2"/>
-                                <ComboBox ItemsSource="{Binding PaymentModes}" SelectedItem="{Binding SelectedPaymentMode}" Height="30" FontSize="11"/>
+                                <TextBlock Text="Payment Mode:" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
+                                <ComboBox ItemsSource="{Binding PaymentModes}" SelectedItem="{Binding SelectedPaymentMode}" Height="32" FontSize="11"/>
                             </StackPanel>
 
                             <!-- Print Success Alert -->
-                            <Border Background="#ECFDF5" BorderBrush="#059669" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,0,0,8" Visibility="{Binding PrintSuccessAlert, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Border Background="{DynamicResource StatusSuccessBgBrush}" BorderBrush="{DynamicResource StatusSuccessFgBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,6" Margin="0,0,0,8" Visibility="{Binding PrintSuccessAlert, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="✓ " FontWeight="Bold" Foreground="#047857" FontSize="13" VerticalAlignment="Center"/>
-                                    <TextBlock Text="Job spooled successfully. Recorded in ledger." FontWeight="SemiBold" Foreground="#047857" VerticalAlignment="Center" FontSize="10.5"/>
+                                    <TextBlock Text="✓ " FontWeight="Bold" Foreground="{DynamicResource StatusSuccessFgBrush}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Job spooled successfully. Recorded in ledger." FontWeight="SemiBold" Foreground="{DynamicResource StatusSuccessFgBrush}" VerticalAlignment="Center" FontSize="10.5"/>
                                 </StackPanel>
                             </Border>
 
-                            <!-- PRIMARY ACTION CTA: Direct Winspool (F5) -->
-                            <ui:Button Command="{Binding StartPrintingCommand}" Height="44" Background="#006C4A" Foreground="White" BorderBrush="#004D34" BorderThickness="1" CornerRadius="6" HorizontalAlignment="Stretch" Margin="0,0,0,6">
+                            <!-- PRIMARY ACTION CTA: Direct Winspool (F5 / Ctrl+P) -->
+                            <ui:Button Command="{Binding StartPrintingCommand}" Height="44" Style="{StaticResource PrimaryActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,6">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="⚡ " FontSize="14" VerticalAlignment="Center"/>
-                                    <TextBlock Text="SEND TO PRINT TRAY (F5)" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource BtnSendToPrintTray}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </ui:Button>
 
@@ -619,9 +653,9 @@
                                     <ColumnDefinition Width="4"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <ui:Button Grid.Column="0" Command="{Binding ExportPdfCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="2,0" FontSize="10" Content="Export PDF" ToolTip="Export Dual PDF (Ctrl+S)"/>
-                                <ui:Button Grid.Column="2" Command="{Binding PurgeMemoryCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="2,0" FontSize="10" Content="Purge RAM" ToolTip="Clear cached page leases"/>
-                                <ui:Button Grid.Column="4" Command="{Binding SaveProjectCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="28" Padding="2,0" FontSize="10" Content="Save Proj" ToolTip="Save project file"/>
+                                <ui:Button Grid.Column="0" Command="{Binding ExportPdfCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="6,0" MinWidth="65" FontSize="10" Content="Export PDF" ToolTip="Export Dual PDF (Ctrl+S)"/>
+                                <ui:Button Grid.Column="2" Command="{Binding PurgeMemoryCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="6,0" MinWidth="65" FontSize="10" Content="Purge RAM" ToolTip="Clear cached page leases"/>
+                                <ui:Button Grid.Column="4" Command="{Binding SaveProjectCommand}" Style="{StaticResource SecondaryActionButtonStyle}" Height="30" Padding="6,0" MinWidth="65" FontSize="10" Content="Save Proj" ToolTip="Save project file"/>
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -630,7 +664,7 @@
         </Grid>
 
         <!-- ================= ROW 2: STATUS BAR ================= -->
-        <Border Grid.Row="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="10,4" Margin="0,6,0,0">
+        <Border Grid.Row="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="10,4" Margin="0,6,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -654,7 +688,7 @@
                     <TextBlock Text="Preset Name / Label:" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
                     <TextBox Text="{Binding CustomPresetName, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Padding="8,4" VerticalContentAlignment="Center" Margin="0,0,0,12"/>
 
-                    <Border Background="{DynamicResource NeutralSurfaceBrush}" CornerRadius="4" Padding="12,8" Margin="0,0,0,20">
+                    <Border Background="{DynamicResource NeutralSurfaceBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="12,8" Margin="0,0,0,20">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <TextBlock Text="Saved Physical Geometry: " FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                             <TextBlock Text="{Binding CustomCardWidthMm, StringFormat='{}{0:0.0}'}" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}"/>
@@ -683,10 +717,10 @@
                 Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}"
                 VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Panel.ZIndex="300">
             <Border Style="{StaticResource SurfaceCardStyle}"
-                    Width="320" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+                    MinWidth="280" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
                 <StackPanel HorizontalAlignment="Center">
-                    <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,16" Foreground="{DynamicResource AccentPrimaryBrush}"/>
-                    <TextBlock Text="Processing Document..." FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                    <ui:ProgressRing IsIndeterminate="True" Width="44" Height="44" Margin="0,0,0,16" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource RasterizingVectorPdf}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
                     <TextBlock Text="{Binding StatusMessage}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>

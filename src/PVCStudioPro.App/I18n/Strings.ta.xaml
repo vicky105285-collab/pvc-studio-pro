@@ -170,4 +170,14 @@
     <sys:String x:Key="LblLanguage">முதன்மை மொழி:</sys:String>
     <sys:String x:Key="LblUiScale">திரை அளவு மாற்றம்:</sys:String>
 
+    <!-- Empty State & Processing -->
+    <sys:String x:Key="DropZoneHeader">இங்கே குடிமக்கள் ஆவணத்தை இழுத்துப் போடவும்</sys:String>
+    <sys:String x:Key="DropZoneSub">ஆதார், பான், வாக்காளர், ரேஷன், ஓட்டுநர் உரிமம் மற்றும் புகைப்படங்கள் ஆதரிக்கப்படுகின்றன</sys:String>
+    <sys:String x:Key="DropZoneHint">அல்லது கோப்பைத் தேர்ந்தெடுக்க Ctrl+O அழுத்தவும்</sys:String>
+    <sys:String x:Key="RasterizingVectorPdf">600 DPI வெக்டர் PDF செயலாக்கப்படுகிறது...</sys:String>
+    <sys:String x:Key="BtnSendToPrintTray">அச்சுத் தட்டிற்கு அனுப்பு (Ctrl+P)</sys:String>
+    <sys:String x:Key="BtnAutoDetect">தானியங்கி கண்டறிதல் (Ctrl+D)</sys:String>
+    <sys:String x:Key="BtnRotateCw">90° சுழற்று (Ctrl+R)</sys:String>
+    <sys:String x:Key="BtnResetBounds">மீட்டமை (Ctrl+Z)</sys:String>
+
 </ResourceDictionary>

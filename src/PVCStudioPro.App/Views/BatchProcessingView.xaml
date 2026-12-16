@@ -73,17 +73,17 @@
         <Border Grid.Row="2" Style="{StaticResource SurfaceCardStyle}">
             <DataGrid ItemsSource="{Binding BatchQueue}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="Transparent" BorderThickness="0" RowHeight="42">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Document File" Binding="{Binding FileName}" Width="260"/>
-                    <DataGridTextColumn Header="Detected Format" Binding="{Binding DetectedTemplateName}" Width="220"/>
-                    <DataGridTextColumn Header="Confidence" Binding="{Binding ConfidenceScore, StringFormat='P0'}" Width="100"/>
-                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
-                    <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="70"/>
-                    <DataGridTextColumn Header="Price" Binding="{Binding UnitPrice, StringFormat='₹ {0:N2}'}" Width="100"/>
+                    <DataGridTextColumn Header="Document File" Binding="{Binding FileName}" Width="Auto" MinWidth="200"/>
+                    <DataGridTextColumn Header="Detected Format" Binding="{Binding DetectedTemplateName}" Width="Auto" MinWidth="180"/>
+                    <DataGridTextColumn Header="Confidence" Binding="{Binding ConfidenceScore, StringFormat='P0'}" Width="Auto" MinWidth="90"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto" MinWidth="100"/>
+                    <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="Auto" MinWidth="60"/>
+                    <DataGridTextColumn Header="Price" Binding="{Binding UnitPrice, StringFormat='₹ {0:N2}'}" Width="Auto" MinWidth="90"/>
                     <DataGridTextColumn Header="Notes / Verification" Binding="{Binding ErrorMessage}" Width="*"/>
-                    <DataGridTemplateColumn Width="90">
+                    <DataGridTemplateColumn Width="Auto" MinWidth="90">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <ui:Button Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Height="28" Padding="10,0" Background="#FEE2E2" Foreground="#DC2626" BorderThickness="0" CornerRadius="3" Content="Remove"/>
+                                <ui:Button Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Height="28" Padding="10,0" Background="{DynamicResource StatusErrorBgBrush}" Foreground="{DynamicResource StatusErrorFgBrush}" BorderBrush="{DynamicResource AccentDangerBrush}" BorderThickness="1" CornerRadius="3" Content="Remove"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -99,7 +99,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" VerticalAlignment="Center"/>
-                <ProgressBar Grid.Column="1" Width="140" Height="6" IsIndeterminate="{Binding IsProcessing}" Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" VerticalAlignment="Center"/>
+                <ui:ProgressRing Grid.Column="1" Width="20" Height="20" IsIndeterminate="{Binding IsProcessing}" Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>

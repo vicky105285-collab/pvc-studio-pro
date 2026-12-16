@@ -14,6 +14,7 @@
                 <ResourceDictionary Source="I18n/Strings.en.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+            <conv:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
             <conv:FeatureVisibilityConverter x:Key="FeatureVisibilityConverter"/>
         </ResourceDictionary>
     </Application.Resources>
